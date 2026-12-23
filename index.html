@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Unaarts — Art Portfolio &amp; Nail Tech Studio</title>
+    <meta name="description"
+        content="Unaarts is a Pretoria-based art portfolio and bespoke nail tech studio offering original canvas works, prints, BIAB, Gel-X extensions, and hand-painted nail art.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap');
+
+        :root {
+            --forest: #1c3a13;
+            --lime: #d3fa99;
+            --sage: #757c5d;
+            --gold: #9f995b;
+            --euca: #698e79;
+            --snow: #fcfcf7;
+            --stone: #eeeee9;
+            --glass: #c4c7c4;
+            --pewter: #666;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--snow);
+            color: var(--forest);
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: "IBM Plex Mono", monospace;
+            letter-spacing: .015em;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 300;
+            letter-spacing: -.025em;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 24px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: .2s ease;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: var(--snow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            background: #244b19;
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--forest);
+            color: var(--forest);
+        }
+
+        .btn-outline:hover {
+            background: rgba(28, 58, 19, 0.05);
+        }
+
+        .btn-outline-light {
+            border: 1.5px solid var(--snow);
+            color: var(--snow);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(252, 252, 247, 0.12);
+        }
+
+        .btn-lime {
+            background: var(--lime);
+            color: var(--forest);
+            font-weight: 500;
+        }
+
+        .btn-lime:hover {
+            transform: translateY(-1px);
+            opacity: .94;
+        }
+
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 13px;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(252, 252, 247, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(28, 58, 19, 0.07);
+        }
+
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .nav a {
+            color: var(--forest);
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity .2s ease;
+        }
+
+        .nav-brand {
+            font-size: 24px !important;
+            letter-spacing: -.06em;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 4px 0;
+            opacity: 0.72;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 1.5px;
+            background: var(--forest);
+            border-radius: 99px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        /* SPA Page Routing */
+        .page-view {
+            display: none;
+            animation: fadeIn .28s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 670px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            display: flex;
+            align-items: center;
+            padding: 76px max(48px, calc((100vw - 1200px)/2));
+            padding-right: 64px;
+            background: var(--snow);
+        }
+
+        .hero-copy-inner {
+            max-width: 600px;
+            margin-left: auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(46px, 5.8vw, 76px);
+            line-height: .98;
+            margin: 18px 0 26px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.55;
+            max-width: 530px;
+            color: #35502f;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 34px;
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 540px;
+            background: #d9dfd1;
+            overflow: hidden;
+        }
+
+        .hero-art:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 65% 42%, #eff3e8 0 18%, transparent 19%), linear-gradient(135deg, #b5c3ad, #e9eadf 60%, #c0cdb9);
+        }
+
+        .hero-art:after {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border: 1px solid rgba(28, 58, 19, .18);
+            border-radius: 48% 52% 55% 45%;
+            left: 8%;
+            top: 10%;
+            transform: rotate(18deg);
+        }
+
+        /* Labels & Badges */
+        .badge {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: var(--lime);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        .badge-stone {
+            background: var(--stone);
+            color: var(--forest);
+        }
+
+        .badge-forest {
+            background: var(--forest);
+            color: var(--snow);
+        }
+
+        .badge-gold {
+            background: #e6e1c8;
+            color: var(--forest);
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .pill-label {
+            border: 1.5px solid currentColor;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 11px;
+            display: inline-block;
+            letter-spacing: .04em;
+        }
+
+        /* Sections */
+        .section {
+            padding: 88px 0;
+        }
+
+        .page-hero {
+            padding: 72px 0 48px;
+            border-bottom: 1px solid rgba(28, 58, 19, .08);
+            background: var(--snow);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(40px, 5vw, 64px);
+            line-height: 1;
+            margin: 14px 0 18px;
+        }
+
+        .page-hero p {
+            max-width: 600px;
+            color: #4a5b44;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .dark {
+            background: var(--forest);
+            color: var(--snow);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: end;
+            margin-bottom: 44px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(34px, 4vw, 54px);
+            line-height: 1;
+            margin: 14px 0 0;
+        }
+
+        .section-head p {
+            max-width: 450px;
+            color: #66775f;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .dark .section-head p {
+            color: #d9e0d5;
+        }
+
+        /* Intent Grid */
+        .intent-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .intent {
+            background: var(--stone);
+            border-radius: 16px;
+            padding: 32px;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .2s ease;
+        }
+
+        .intent:hover {
+            transform: translateY(-2px);
+        }
+
+        .intent:nth-child(2) {
+            background: #e5e7df;
+        }
+
+        .intent:nth-child(3) {
+            background: #e7ece7;
+        }
+
+        .intent h3 {
+            font-size: 30px;
+            line-height: 1.08;
+            margin: 12px 0;
+        }
+
+        .intent p {
+            color: #50604b;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+
+        .card-link {
+            color: var(--forest);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        /* Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .pillar {
+            min-height: 360px;
+            padding: 24px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--forest);
+        }
+
+        .pillar h3 {
+            font-size: 32px;
+            line-height: 1.04;
+            margin: 20px 0 10px;
+        }
+
+        .pillar p {
+            line-height: 1.55;
+            max-width: 250px;
+            font-size: 14px;
+            color: #2f4329;
+        }
+
+        .pillar:nth-child(1) {
+            background: #d3e2ca;
+        }
+
+        .pillar:nth-child(2) {
+            background: #dce0d3;
+        }
+
+        .pillar:nth-child(3) {
+            background: #e6e1c8;
+        }
+
+        .pillar:nth-child(4) {
+            background: #d5e1dc;
+        }
+
+        .pillar .btn-outline-light {
+            border-color: var(--forest);
+            color: var(--forest);
+            align-self: flex-start;
+            padding: 10px 18px;
+            font-size: 13px;
+        }
+
+        .pillar .btn-outline-light:hover {
+            background: var(--forest);
+            color: var(--snow);
+        }
+
+        /* Solution Split */
+        .solution {
+            display: grid;
+            grid-template-columns: 38% 62%;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .solution h2 {
+            font-size: clamp(36px, 4.5vw, 56px);
+            line-height: .98;
+            margin: 16px 0 22px;
+        }
+
+        .solution p {
+            line-height: 1.6;
+            color: #53604e;
+        }
+
+        .solution-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: #bfc5b9;
+            border: 1px solid #bfc5b9;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .solution-list > div {
+            background: var(--snow);
+            padding: 26px;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .solution-list strong {
+            display: block;
+            font-weight: 400;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .solution-list span {
+            font-size: 14px;
+            color: var(--pewter);
+            line-height: 1.45;
+        }
+
+        /* Why / Specimen */
+        .why {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .why h2 {
+            font-size: clamp(38px, 4.8vw, 58px);
+            line-height: 1;
+            margin: 16px 0 20px;
+        }
+
+        .why-copy p {
+            font-size: 17px;
+            line-height: 1.65;
+            color: #d9e0d5;
+        }
+
+        .specimen {
+            border-radius: 32px;
+            background: rgba(252, 252, 247, 0.06);
+            border: 1px solid rgba(252, 252, 247, 0.14);
+            padding: 40px;
+            color: var(--snow);
+            min-height: 410px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .specimen-light {
+            background: var(--forest);
+            border: none;
+        }
+
+        .specimen-mark {
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(252, 252, 247, .45);
+            border-radius: 50%;
+            position: relative;
+            margin: 28px auto;
+        }
+
+        .specimen-mark:before,
+        .specimen-mark:after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(211, 250, 153, .75);
+            border-radius: 50%;
+            inset: 25px 0;
+            transform: rotate(35deg);
+        }
+
+        .specimen-mark:after {
+            inset: 0 25px;
+            transform: rotate(-35deg);
+        }
+
+        /* Programmes / Cards */
+        .programmes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .program {
+            padding: 28px;
+            border-radius: 16px;
+            background: var(--stone);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .program h3 {
+            font-size: 26px;
+            margin: 18px 0 10px;
+        }
+
+        .program p {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #5c6757;
+        }
+
+        /* Quote & CTA */
+        .quote {
+            padding: 90px 0;
+            background: var(--stone);
+        }
+
+        .quote blockquote {
+            font-size: clamp(28px, 3.8vw, 48px);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -.025em;
+            max-width: 980px;
+            margin: 0;
+        }
+
+        .quote cite {
+            display: block;
+            margin-top: 26px;
+            font-style: normal;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--sage);
+        }
+
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            background: var(--forest);
+            color: var(--snow);
+        }
+
+        .cta h2 {
+            font-size: clamp(38px, 5.5vw, 68px);
+            line-height: 1;
+            margin: 18px auto 24px;
+            max-width: 800px;
+        }
+
+        .cta p {
+            max-width: 560px;
+            margin: 0 auto 32px;
+            color: #d9e0d5;
+            line-height: 1.6;
+        }
+
+        /* Art Portfolio Gallery */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .filter-pill {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(28, 58, 19, .2);
+            background: transparent;
+            color: var(--forest);
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .filter-pill:hover,
+        .filter-pill.active {
+            background: var(--forest);
+            color: var(--snow);
+            border-color: var(--forest);
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .art-card {
+            background: var(--stone);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .art-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px rgba(28, 58, 19, .08);
+        }
+
+        .art-visual {
+            height: 280px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #d9dfd1;
+        }
+
+        .art-visual img,
+        .hero-photo img,
+        .specimen-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .45s ease;
+        }
+
+        .art-card:hover .art-visual img {
+            transform: scale(1.04);
+        }
+
+        .hero-photo {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(28, 58, 19, 0.08) 0%, rgba(28, 58, 19, 0.58) 100%);
+        }
+
+        .specimen-photo {
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 440px;
+            position: relative;
+            background: #d9dfd1;
+        }
+
+        .art-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .art-body h3 {
+            font-size: 24px;
+            margin: 10px 0 6px;
+        }
+
+        /* Bookings Form */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--stone);
+            border-radius: 24px;
+            padding: 36px;
+        }
+
+        .summary-card {
+            background: var(--forest);
+            color: var(--snow);
+            border-radius: 24px;
+            padding: 32px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--forest);
+        }
+
+        .field-input,
+        .field-select,
+        .field-textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(28, 58, 19, .18);
+            background: var(--snow);
+            color: var(--forest);
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s ease;
+        }
+
+        .field-input:focus,
+        .field-select:focus,
+        .field-textarea:focus {
+            border-color: var(--forest);
+        }
+
+        .time-slot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .slot-pill {
+            padding: 11px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(28, 58, 19, .2);
+            background: var(--snow);
+            color: var(--forest);
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s ease;
+            text-align: center;
+        }
+
+        .slot-pill:hover,
+        .slot-pill.selected {
+            background: var(--forest);
+            color: var(--lime);
+            border-color: var(--forest);
+        }
+
+        .addon-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--snow);
+            border: 1px solid rgba(28, 58, 19, .12);
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .addon-row input {
+            accent-color: var(--forest);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 58, 19, .55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--snow);
+            color: var(--forest);
+            border-radius: 24px;
+            max-width: 780px;
+            width: 100%;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .2);
+            animation: fadeIn .22s ease;
+        }
+
+        /* Footer */
+        footer {
+            padding: 52px 0 36px;
+            background: var(--snow);
+            border-top: 1px solid rgba(28, 58, 19, .08);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--forest);
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .container {
+                width: min(100% - 32px, 1200px);
+            }
+
+            .nav {
+                height: 68px;
+            }
+
+            .nav-actions {
+                display: none;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 20px;
+                background: rgba(252, 252, 247, .98);
+                border: 1px solid rgba(28, 58, 19, .12);
+                border-radius: 18px;
+                box-shadow: 0 18px 30px rgba(28, 58, 19, .08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border: 1px solid rgba(28, 58, 19, .18);
+                border-radius: 999px;
+                background: var(--snow);
+                color: var(--forest);
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                padding: 64px 24px;
+            }
+
+            .hero-copy-inner {
+                margin: 0;
+            }
+
+            .hero-art {
+                min-height: 360px;
+            }
+
+            .intent-grid,
+            .pillars,
+            .programmes,
+            .art-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .solution,
+            .why,
+            .booking-layout {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .modal-box {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .section {
+                padding: 68px 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+            }
+
+            .intent-grid,
+            .pillars,
+            .programmes,
+            .solution-list,
+            .art-grid,
+            .time-slot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head {
+                display: block;
+            }
+
+            .section-head p {
+                margin-top: 16px;
+            }
+
+            .form-card,
+            .summary-card {
+                padding: 24px;
+            }
+
+            .footer-grid {
+                display: block;
+            }
+
+            .footer-links {
+                margin-top: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav">
+            <a href="#home" class="nav-brand" onclick="navigateTo('home'); return false;">Unaarts<span
+                    style="color:var(--sage)">•</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" data-page="home" class="active" onclick="navigateTo('home'); return false;">Home</a>
+                <a href="#art" data-page="art" onclick="navigateTo('art'); return false;">Art Portfolio</a>
+                <a href="#nails" data-page="nails" onclick="navigateTo('nails'); return false;">Nail Studio</a>
+                <a href="#book" data-page="book" onclick="navigateTo('book'); return false;">Bookings</a>
+                <a href="#about" data-page="about" onclick="navigateTo('about'); return false;">About</a>
+                <a href="#contact" data-page="contact" onclick="navigateTo('contact'); return false;">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('art')">Portfolio</button>
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('book')">Book Appointment</button>
+            </div>
+            <button class="mobile-menu" aria-label="Toggle Menu"
+                onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <div id="page-home" class="page-view active">
+            <section class="hero">
+                <div class="hero-copy">
+                    <div class="hero-copy-inner">
+                        <span class="badge">Art Showcase · Nail Studio</span>
+                        <div class="eyebrow" style="margin-top:32px">Unaarts · Pretoria</div>
+                        <h1>Wearable art.<br>Curated canvas.<br>Intentional beauty.</h1>
+                        <p>A contemporary art showcase and bespoke nail studio celebrating Black women, botanical form,
+                            and quiet luxury. Explore our visual exhibition or book your next nail appointment.</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="navigateTo('book')">Book Nail Appointment
+                                <span>→</span></button>
+                            <button class="btn btn-outline" onclick="navigateTo('nails')">Nail Tech Portfolio
+                                <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Editorial portrait showcasing Black woman beauty and nail artistry">
+                    <div class="hero-photo">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85"
+                            alt="Editorial portrait of a Black woman in warm natural light" loading="eager">
+                    </div>
+                    <div style="position:absolute;z-index:2;left:8%;bottom:8%;right:8%;max-width:340px;color:#fcfcf7">
+                        <span class="pill-label">ART × NAIL STUDIO</span>
+                        <p style="font-size:14px;line-height:1.5;margin-top:12px;color:#f3f5ef">Thoughtful composition,
+                            healthy nail craft, and timeless visual storytelling.</p>
+                    </div>
+                    <svg style="position:absolute;inset:8% 6%;width:88%;height:84%;z-index:1;pointer-events:none"
+                        viewBox="0 0 600 500" fill="none">
+                        <g stroke="#fcfcf7" stroke-width="1" opacity=".28">
+                            <path d="M300 470C295 360 315 280 300 190C287 112 330 72 360 35" />
+                            <rect x="238" y="88" width="124" height="210" rx="62" stroke-width="1" opacity=".4" />
+                            <circle cx="360" cy="35" r="9" />
+                            <circle cx="493" cy="221" r="8" />
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <div class="eyebrow">Start with your need</div>
+                            <h2>Where would you<br>like to start?</h2>
+                        </div>
+                        <p>Explore our curated art exhibition, browse our nail tech portfolio, or reserve your seat at
+                            our Pretoria studio.</p>
+                    </div>
+                    <div class="intent-grid">
+                        <article class="intent">
+                            <div>
+                                <span class="mono" style="font-size:11px">01 / NAIL STUDIO</span>
+                                <h3>Book a bespoke nail set.</h3>
+                                <p>Structured BIAB overlays, Gel-X extensions, acrylic sets, and hand-painted art
+                                    tailored to your natural nails.</p>
+                            </div>
+                            <button class="card-link" onclick="navigateTo('book')">Book Appointment
+                                <span>→</span></button>
+                        </article>
+                        <article class="intent">
+                            <div>
+                                <span class="mono" style="font-size:11px">02 / NAIL PORTFOLIO</span>
+                                <h3>Browse the nail tech portfolio.</h3>
+                                <p>A curated lookbook of manicures, editorial sets, earth-tone finishes, and bespoke
+                                    nail artistry worn by our clients.</p>
+                            </div>
+                            <button class="card-link" onclick="navigateTo('nails')">View Nail Portfolio
+                                <span>→</span></button>
+                        </article>
+                        <article class="intent">
+                            <div>
+                                <span class="mono" style="font-size:11px">03 / ART EXHIBITION</span>
+                                <h3>Explore the art showcase.</h3>
+                                <p>A visual archive of canvas paintings, botanical studies, and mixed-media works on
+                                    display purely for inspiration.</p>
+                            </div>
+                            <button class="card-link" onclick="navigateTo('art')">Explore Exhibition
+                                <span>→</span></button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section dark">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <div class="eyebrow">What we offer</div>
+                            <h2>Four expressions.<br>One studio.</h2>
+                        </div>
+                        <p>Every discipline at Unaarts shares the same foundation: careful prep, refined palettes, and
+                            artistry that lasts.</p>
+                    </div>
+                    <div class="pillars">
+                        <article class="pillar">
+                            <div>
+                                <span class="pill-label">BIAB &amp; CARE</span>
+                                <h3>Natural nail health.</h3>
+                                <p>Structured builder overlays, precision cuticle care, soak-offs, and strengthening
+                                    manicures.</p>
+                            </div>
+                            <button class="btn btn-outline-light" onclick="navigateTo('nails')">View Menu →</button>
+                        </article>
+                        <article class="pillar">
+                            <div>
+                                <span class="pill-label">EXTENSIONS</span>
+                                <h3>Sculpted lengths.</h3>
+                                <p>Lightweight soft gel extensions and acrylic full sets in almond, coffin, or squoval
+                                    shapes.</p>
+                            </div>
+                            <button class="btn btn-outline-light" onclick="navigateTo('nails')">View Menu →</button>
+                        </article>
+                        <article class="pillar">
+                            <div>
+                                <span class="pill-label">NAIL ART</span>
+                                <h3>Fine detail craft.</h3>
+                                <p>Hand-painted botanicals, micro French tips, glazed chrome, abstract linework, and 3D
+                                    sculpted textures.</p>
+                            </div>
+                            <button class="btn btn-outline-light" onclick="navigateTo('book')">Book Art Set →</button>
+                        </article>
+                        <article class="pillar">
+                            <div>
+                                <span class="pill-label">EXHIBITION</span>
+                                <h3>Art showcase.</h3>
+                                <p>Original acrylic and textured mixed-media studies exhibited purely as a creative
+                                    visual archive.</p>
+                            </div>
+                            <button class="btn btn-outline-light" onclick="navigateTo('art')">View Showcase →</button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section dark" style="border-top: 1px solid rgba(252,252,247,0.12);">
+                <div class="container why">
+                    <div class="specimen-photo">
+                        <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=900&q=80"
+                            alt="Warm editorial portrait celebrating Black woman beauty" loading="lazy">
+                        <div
+                            style="position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(180deg,transparent,rgba(28,58,19,0.88))">
+                            <div class="mono" style="font-size:11px;color:var(--lime)">UNA_ARTS / STUDIO / 01</div>
+                            <p style="line-height:1.5;color:#f3f5ef;margin:8px 0 0;font-size:14px">Where quiet studio
+                                precision meets expressive artistry—on canvas and on fingertips.</p>
+                        </div>
+                    </div>
+                    <div class="why-copy">
+                        <div class="eyebrow">Why Unaarts</div>
+                        <h2>Clarity before complexity.</h2>
+                        <p>Every nail appointment begins with listening—understanding your lifestyle, nail health,
+                            palette, and vision. The result is never rushed; it is intentional, balanced, and
+                            unmistakably yours.</p>
+                        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:32px;align-items:center">
+                            <span class="mono" style="font-size:12px;color:var(--lime)">CONSULT</span><span>→</span>
+                            <span class="mono" style="font-size:12px;color:var(--lime)">PREP</span><span>→</span>
+                            <span class="mono" style="font-size:12px;color:var(--lime)">CRAFT</span><span>→</span>
+                            <span class="mono" style="font-size:12px;color:var(--lime)">FINISH</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quote">
+                <div class="container">
+                    <div class="eyebrow">Studio Philosophy</div>
+                    <blockquote style="margin-top:24px">“Whether framed on a quiet wall or worn through a busy week,
+                        thoughtful art changes how you move through a room.”</blockquote>
+                    <cite>Unaarts Studio — Art Showcase · Nail Craft · Pretoria</cite>
+                </div>
+            </section>
+
+            <section class="cta">
+                <div class="container">
+                    <div class="eyebrow">Nail Studio Appointments</div>
+                    <h2>Ready for your next bespoke nail set?</h2>
+                    <p>Book your nail appointment online in seconds. View our full service menu, pick your preferred
+                        date and time, and reserve your chair.</p>
+                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                        <button class="btn btn-lime" onclick="navigateTo('book')">Book Nail Appointment →</button>
+                        <button class="btn btn-outline-light" onclick="navigateTo('nails')">Explore Nail Portfolio
+                            →</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 2: ART PORTFOLIO (SHOWCASE ONLY) ==================== -->
+        <div id="page-art" class="page-view">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="badge">Exhibition Only · Not For Sale</span>
+                    <h1>Art Portfolio</h1>
+                    <p>A curated creative showcase and visual archive of original paintings, mixed-media studies, and
+                        portraits created at Unaarts. Works are displayed strictly for exhibition and inspiration.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="filter-bar" id="artFilterBar">
+                        <button class="filter-pill active" data-filter="All">All Works</button>
+                        <button class="filter-pill" data-filter="Portraiture">Portraiture</button>
+                        <button class="filter-pill" data-filter="Canvas">Canvas</button>
+                        <button class="filter-pill" data-filter="Mixed Media">Mixed Media</button>
+                        <button class="filter-pill" data-filter="Editorial">Editorial</button>
+                    </div>
+                    <div class="art-grid" id="artGrid"></div>
+                </div>
+            </section>
+
+            <section class="cta">
+                <div class="container">
+                    <div class="eyebrow">Wearable Artistry</div>
+                    <h2>Love the palette? Wear it on your nails.</h2>
+                    <p>Our art exhibition inspires our seasonal nail sets, hand-painted botanicals, and earth-toned
+                        manicures.</p>
+                    <button class="btn btn-lime" onclick="navigateTo('book')">Book a Nail Appointment →</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 3: NAIL STUDIO, SERVICES & PORTFOLIO ==================== -->
+        <div id="page-nails" class="page-view">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="badge">Pretoria Studio · By Appointment</span>
+                    <h1>Nail Studio &amp; Portfolio</h1>
+                    <p>Focused on natural nail health, precision cuticle preparation, long-wearing structure, and
+                        hand-painted minimalist to editorial nail art. All prices listed in ZAR.</p>
+                </div>
+            </section>
+
+            <!-- Nail Tech Portfolio Gallery -->
+            <section class="section dark">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <div class="eyebrow">Nail Tech Portfolio</div>
+                            <h2>Curated Client Sets</h2>
+                        </div>
+                        <p>Real studio aesthetics and editorial nail inspiration crafted with Black women and warm
+                            earth-toned palettes in mind.</p>
+                    </div>
+                    <div class="art-grid" id="nailPortfolioGrid"></div>
+                </div>
+            </section>
+
+            <!-- Service Menu -->
+            <section class="section">
+                <div class="container solution">
+                    <div>
+                        <div class="eyebrow">Service Menu</div>
+                        <h2>Prep, structure &amp; bespoke art.</h2>
+                        <p>Every appointment includes a thorough dry cuticle prep, nail shaping, and nourishing
+                            botanical cuticle oil finish. Click any service to book it directly.</p>
+                        <button class="btn btn-primary" style="margin-top:24px" onclick="navigateTo('book')">Open
+                            Booking Calendar →</button>
+                    </div>
+                    <div class="solution-list" id="nailMenuGrid"></div>
+                </div>
+            </section>
+
+            <!-- Studio Prep & Aftercare -->
+            <section class="section" style="padding-top:0">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <div class="eyebrow">Studio Guide</div>
+                            <h2>Prep &amp; Aftercare</h2>
+                        </div>
+                        <p>Simple guidelines to help your appointment run smoothly and keep your set looking fresh for
+                            3–4 weeks.</p>
+                    </div>
+                    <div class="programmes">
+                        <article class="program">
+                            <div>
+                                <span class="mono" style="font-size:11px">GUIDE / 01</span>
+                                <h3>Before You Arrive</h3>
+                                <p>Please arrive with bare nails unless you have booked a soak-off removal. Bring any
+                                    saved inspiration photos so we can finalize colours and art tiers.</p>
+                            </div>
+                        </article>
+                        <article class="program">
+                            <div>
+                                <span class="mono" style="font-size:11px">GUIDE / 02</span>
+                                <h3>Care &amp; Longevity</h3>
+                                <p>Apply cuticle oil daily and wear gloves when cleaning. Avoid using your nails as
+                                    tools to prevent lifting and preserve fine hand-painted art.</p>
+                            </div>
+                        </article>
+                        <article class="program">
+                            <div>
+                                <span class="mono" style="font-size:11px">GUIDE / 03</span>
+                                <h3>Deposits &amp; Rescheduling</h3>
+                                <p>A R150 booking deposit secures your time slot (deducted from your total). Please give
+                                    at least 24 hours notice to reschedule.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 4: BOOKINGS (NAIL TECH ONLY) ==================== -->
+        <div id="page-book" class="page-view">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="badge">Nail Studio Only · Pretoria</span>
+                    <h1>Book a Nail Appointment</h1>
+                    <p>Reserve your next nail appointment online. Select your service, add-ons, preferred date, and
+                        time slot — your estimated total updates live.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <!-- Nail Appointment Booking Form -->
+                    <div id="bookingNailPane" class="booking-layout">
+                        <form class="form-card" id="nailBookingForm" onsubmit="submitNailBooking(event)">
+                            <div class="mono" style="font-size:11px;margin-bottom:18px;color:var(--sage)">STEP 01 /
+                                SERVICE &amp; ADD-ONS</div>
+
+                            <div style="margin-bottom:22px">
+                                <label class="field-label" for="serviceSelect">Select Service</label>
+                                <select id="serviceSelect" class="field-select" onchange="updateBookingSummary()"
+                                    required></select>
+                            </div>
+
+                            <div style="margin-bottom:28px">
+                                <label class="field-label">Optional Add-Ons</label>
+                                <label class="addon-row">
+                                    <span style="display:flex;align-items:center;gap:10px;font-size:14px">
+                                        <input type="checkbox" class="addon-check" data-name="Soak-Off &amp; Care"
+                                            data-price="120" data-duration="25" onchange="updateBookingSummary()">
+                                        Soak-Off &amp; Care
+                                    </span>
+                                    <span class="mono" style="font-size:12px">+R120 · 25m</span>
+                                </label>
+                                <label class="addon-row">
+                                    <span style="display:flex;align-items:center;gap:10px;font-size:14px">
+                                        <input type="checkbox" class="addon-check" data-name="Nail Art Add-On"
+                                            data-price="150" data-duration="20" onchange="updateBookingSummary()">
+                                        Nail Art Add-On (Botanical / Chrome / French)
+                                    </span>
+                                    <span class="mono" style="font-size:12px">+R150 · 20m</span>
+                                </label>
+                                <label class="addon-row">
+                                    <span style="display:flex;align-items:center;gap:10px;font-size:14px">
+                                        <input type="checkbox" class="addon-check" data-name="Single Nail Repair (x1)"
+                                            data-price="60" data-duration="15" onchange="updateBookingSummary()">
+                                        Single Nail Repair (x1)
+                                    </span>
+                                    <span class="mono" style="font-size:12px">+R60 · 15m</span>
+                                </label>
+                            </div>
+
+                            <div class="mono" style="font-size:11px;margin-bottom:18px;color:var(--sage)">STEP 02 /
+                                DATE &amp; TIME</div>
+                            <div style="margin-bottom:20px">
+                                <label class="field-label" for="bookingDate">Preferred Date</label>
+                                <input type="date" id="bookingDate" class="field-input"
+                                    onchange="updateBookingSummary()" required>
+                            </div>
+                            <div style="margin-bottom:28px">
+                                <label class="field-label">Available Time Slots</label>
+                                <div class="time-slot-grid" id="timeSlots">
+                                    <button type="button" class="slot-pill selected" data-time="09:00">09:00</button>
+                                    <button type="button" class="slot-pill" data-time="11:00">11:00</button>
+                                    <button type="button" class="slot-pill" data-time="13:30">13:30</button>
+                                    <button type="button" class="slot-pill" data-time="15:30">15:30</button>
+                                    <button type="button" class="slot-pill" data-time="17:00">17:00</button>
+                                </div>
+                            </div>
+
+                            <div class="mono" style="font-size:11px;margin-bottom:18px;color:var(--sage)">STEP 03 /
+                                YOUR DETAILS</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" style="margin-bottom:16px">
+                                <div>
+                                    <label class="field-label" for="clientName">Full Name</label>
+                                    <input type="text" id="clientName" class="field-input" placeholder="e.g. Lerato M."
+                                        required>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="clientPhone">Phone / WhatsApp</label>
+                                    <input type="tel" id="clientPhone" class="field-input"
+                                        placeholder="e.g. 082 000 0000" required>
+                                </div>
+                            </div>
+                            <div style="margin-bottom:16px">
+                                <label class="field-label" for="clientEmail">Email Address</label>
+                                <input type="email" id="clientEmail" class="field-input"
+                                    placeholder="you@example.com" required>
+                            </div>
+                            <div style="margin-bottom:24px">
+                                <label class="field-label" for="clientNotes">Nail Inspiration / Notes (Optional)</label>
+                                <textarea id="clientNotes" rows="3" class="field-textarea"
+                                    placeholder="Describe your shape, colour palette, or nail art idea..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width:100%">Confirm Booking Request
+                                →</button>
+                        </form>
+
+                        <!-- Live Summary Sidebar -->
+                        <aside class="summary-card">
+                            <span class="mono" style="font-size:11px;color:var(--lime)">BOOKING SUMMARY</span>
+                            <h3 style="font-size:28px;margin:12px 0 20px" id="summaryServiceTitle">Gel Manicure</h3>
+                            <div style="border-top:1px solid rgba(252,252,247,0.16);padding:16px 0;font-size:14px">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+                                    <span style="color:#d9e0d5">Date</span>
+                                    <span id="summaryDate" class="mono">—</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+                                    <span style="color:#d9e0d5">Time Slot</span>
+                                    <span id="summaryTime" class="mono">09:00</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+                                    <span style="color:#d9e0d5">Est. Duration</span>
+                                    <span id="summaryDuration" class="mono">60m</span>
+                                </div>
+                                <div id="summaryAddonsList" style="margin-top:12px;font-size:13px;color:var(--lime)">
+                                </div>
+                            </div>
+                            <div
+                                style="border-top:1px solid rgba(252,252,247,0.16);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline">
+                                <span style="font-size:13px;color:#d9e0d5">Estimated Total</span>
+                                <span id="summaryTotal" style="font-size:32px;font-weight:300">R350</span>
+                            </div>
+                            <p style="font-size:12px;color:#b8c7b2;margin-top:14px;line-height:1.5">No online payment
+                                required now. You will receive confirmation and deposit details via WhatsApp or email.</p>
+                        </aside>
+                    </div>
+
+                    <!-- Confirmation Feedback Box -->
+                    <div id="bookingConfirmation"
+                        style="display:none;margin-top:28px;background:var(--lime);color:var(--forest);padding:28px;border-radius:20px">
+                    </div>
+
+                    <!-- Saved Bookings Strip -->
+                    <div id="myBookingsSection" style="margin-top:52px;display:none">
+                        <div class="eyebrow" style="margin-bottom:14px">My Appointments (Saved on this device)</div>
+                        <div id="myBookingsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 5: ABOUT ==================== -->
+        <div id="page-about" class="page-view">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="badge">The Artist &amp; Studio</span>
+                    <h1>About Unaarts</h1>
+                    <p>Clarity before complexity. Art on canvas and fingertips—created slowly in Montana, Pretoria.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container why">
+                    <div class="specimen-photo">
+                        <img src="https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&w=900&q=80"
+                            alt="Black woman artist portrait in serene natural light" loading="lazy">
+                        <div
+                            style="position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(180deg,transparent,rgba(28,58,19,0.88))">
+                            <div class="mono" style="font-size:11px;color:var(--lime)">UNA_ARTS / STUDIO / PRETORIA</div>
+                            <p style="line-height:1.5;color:#f3f5ef;margin:8px 0 0;font-size:14px">Private, calm studio
+                                space in Montana, Pretoria North. Full address shared upon booking confirmation.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="eyebrow">Our Story</div>
+                        <h2 style="font-size:clamp(34px,4vw,50px);line-height:1.05;margin:16px 0 20px">Two disciplines,
+                            one quiet aesthetic.</h2>
+                        <p style="font-size:17px;line-height:1.7;color:#4a5b44;margin-bottom:18px">Unaarts began with a
+                            love for botanical form, Black womanhood, negative space, and tactile textures. Our art
+                            portfolio is a personal creative exhibition—shared purely for storytelling and inspiration.</p>
+                        <p style="font-size:16px;line-height:1.7;color:#4a5b44">Our nail studio brings that same
+                            artistry to life through wearable sets. Every tool is hospital-grade sanitized between
+                            clients, and every appointment prioritizes natural nail health and lasting beauty.</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="navigateTo('book')">Book a Nail Session →</button>
+                            <button class="btn btn-outline" onclick="navigateTo('art')">View Art Showcase →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 6: CONTACT ==================== -->
+        <div id="page-contact" class="page-view">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="badge">Get In Touch</span>
+                    <h1>Contact Unaarts</h1>
+                    <p>Questions about sizing, nail prep, private studio hours, or collaborations? Reach out below.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container solution">
+                    <div class="solution-list" style="grid-template-columns:1fr">
+                        <div>
+                            <span class="mono" style="font-size:11px;color:var(--sage)">EMAIL</span>
+                            <strong>hello@unaarts.co.za</strong>
+                            <span>Replies within 24–48 hours for commissions &amp; collaborations.</span>
+                        </div>
+                        <div>
+                            <span class="mono" style="font-size:11px;color:var(--sage)">INSTAGRAM</span>
+                            <strong>@unaarts.studio</strong>
+                            <span>Daily nail sets, studio progress, and artwork drops.</span>
+                        </div>
+                        <div>
+                            <span class="mono" style="font-size:11px;color:var(--sage)">STUDIO HOURS</span>
+                            <strong>Tue – Sat · 09:00 – 17:30</strong>
+                            <span>Montana, Pretoria · Strictly by appointment.</span>
+                        </div>
+                    </div>
+
+                    <form class="form-card" id="contactForm" onsubmit="submitContact(event)">
+                        <div class="mono" style="font-size:11px;margin-bottom:18px;color:var(--sage)">QUICK MESSAGE
+                        </div>
+                        <div style="margin-bottom:16px">
+                            <label class="field-label" for="ctName">Your Name</label>
+                            <input type="text" id="ctName" class="field-input" required>
+                        </div>
+                        <div style="margin-bottom:16px">
+                            <label class="field-label" for="ctEmail">Email Address</label>
+                            <input type="email" id="ctEmail" class="field-input" required>
+                        </div>
+                        <div style="margin-bottom:22px">
+                            <label class="field-label" for="ctMessage">Message</label>
+                            <textarea id="ctMessage" rows="4" class="field-textarea"
+                                placeholder="How can we help?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%">Send Message →</button>
+                        <div id="contactFeedback"
+                            style="display:none;margin-top:16px;padding:14px;border-radius:12px;background:var(--lime);color:var(--forest);font-size:14px">
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    <!-- Artwork Detail Modal (Showcase Only) -->
+    <div id="artModal" class="modal-backdrop" onclick="if(event.target === this) closeArtModal()">
+        <div class="modal-box">
+            <div id="modalVisual" style="min-height:300px;background:#d9dfd1;overflow:hidden"></div>
+            <div style="padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <span id="modalMeta" class="mono" style="font-size:11px;color:var(--sage)"></span>
+                        <button onclick="closeArtModal()" aria-label="Close modal"
+                            style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--forest)">×</button>
+                    </div>
+                    <h3 id="modalTitle" style="font-size:32px;margin:10px 0 10px"></h3>
+                    <span class="badge badge-stone" style="font-size:11px;margin-bottom:16px">Exhibition Only · Not For
+                        Sale</span>
+                    <p id="modalStory" style="font-size:14px;line-height:1.65;color:#4a5b44;margin-top:12px"></p>
+                    <p id="modalNote"
+                        style="font-size:12px;color:var(--sage);margin-top:14px;padding-top:14px;border-top:1px solid rgba(28,58,19,.1)">
+                    </p>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+                    <button class="btn btn-primary btn-sm" onclick="closeArtModal(); navigateTo('book');">Book a Nail
+                        Set Inspired by This →</button>
+                    <button class="btn btn-outline btn-sm" onclick="closeArtModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a href="#home" class="nav-brand" onclick="navigateTo('home'); return false;"
+                    style="text-decoration:none;color:var(--forest)">Unaarts<span style="color:var(--sage)">•</span></a>
+                <p style="font-size:12px;color:var(--pewter);margin-top:8px">Wearable art. Curated canvas. Intentional
+                    beauty.</p>
+            </div>
+            <div class="footer-links">
+                <a onclick="navigateTo('home')">Home</a>
+                <a onclick="navigateTo('art')">Art Portfolio</a>
+                <a onclick="navigateTo('nails')">Nail Studio</a>
+                <a onclick="navigateTo('book')">Bookings</a>
+                <a onclick="navigateTo('about')">About</a>
+                <a onclick="navigateTo('contact')">Contact</a>
+            </div>
+        </div>
+        <p style="text-align:center;padding:56px 0 10px;font-size:11px;color:var(--sage)">Powered by Varsity Market
+            Technologies · © 2026 Unaarts Studio</p>
+    </footer>
+
+    <script>
+        // --- Art Portfolio Data (Showcase Only) ---
+        const ARTWORKS = [
+            {
+                id: 'golden-hour-portrait',
+                title: 'Golden Hour Study I',
+                category: 'Portraiture',
+                medium: 'Editorial portrait & warm light',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=80',
+                story: 'Celebrating warmth, stillness, and natural radiance in soft afternoon sunlight. Part of our ongoing portrait exhibition.',
+                note: 'On display in the Unaarts visual archive. Not for sale.'
+            },
+            {
+                id: 'botanical-grace',
+                title: 'Quiet Crown II',
+                category: 'Editorial',
+                medium: 'Fine art photography & earth tones',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=900&q=80',
+                story: 'An exploration of poise and organic contrast, pairing deep espresso shadows with soft natural linen.',
+                note: 'Exhibited strictly for inspiration and storytelling.'
+            },
+            {
+                id: 'earth-canvas',
+                title: 'Sage & Stone Study',
+                category: 'Canvas',
+                medium: 'Textured acrylic on raw linen',
+                year: '2025',
+                image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80',
+                story: 'Layered pigments evoking dry grasses, clay vessels, and calm Pretoria mornings.',
+                note: 'Private studio archive piece. Not available for purchase.'
+            },
+            {
+                id: 'serene-profile',
+                title: 'Stillness in Profile',
+                category: 'Portraiture',
+                medium: 'Portrait series · Natural light',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&w=900&q=80',
+                story: 'A quiet study of silhouette, texture, and presence—informing the balanced shapes we bring to our nail studio.',
+                note: 'Exhibition only · Unaarts Portfolio.'
+            },
+            {
+                id: 'mixed-botanical',
+                title: 'Organic Form IV',
+                category: 'Mixed Media',
+                medium: 'Ink, plaster & botanical shadow',
+                year: '2025',
+                image: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=900&q=80',
+                story: 'Free-flowing gestures translating natural foliage into minimalist linework and muted stone tones.',
+                note: 'Displayed purely as a creative showcase.'
+            },
+            {
+                id: 'editorial-radiance',
+                title: 'Warmth & Movement',
+                category: 'Editorial',
+                medium: 'Editorial study · Warm studio',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80',
+                story: 'Capturing effortless joy and soft movement against a calm, neutral backdrop.',
+                note: 'Part of the Unaarts 2026 visual exhibition.'
+            }
+        ];
+
+        // --- Nail Tech Portfolio Data ---
+        const NAIL_PORTFOLIO = [
+            {
+                title: 'Soft Gel Neutral Almond',
+                tag: 'BIAB · MINIMALIST',
+                desc: 'Healthy natural sheen with precision cuticle prep and warm milky neutral overlay.',
+                image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80',
+                service: 'Builder Gel / BIAB'
+            },
+            {
+                title: 'Sculpted Earth-Tone Set',
+                tag: 'GEL-X · EDITORIAL',
+                desc: 'Lightweight soft gel extensions finished in glossy neutral-warm polish.',
+                image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+                service: 'Soft Gel Extensions'
+            },
+            {
+                title: 'Glossy Botanical Manicure',
+                tag: 'NAIL ART · TIER 2',
+                desc: 'Hand-painted fine-line detail paired with nourishing botanical cuticle oil.',
+                image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=80',
+                service: 'Gel Manicure'
+            },
+            {
+                title: 'Refined Acrylic Full Set',
+                tag: 'ACRYLIC · CLASSIC',
+                desc: 'Balanced apex, clean lines, and long-wearing gloss built for everyday elegance.',
+                image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=80',
+                service: 'Acrylic Full Set'
+            },
+            {
+                title: 'Studio Beauty Editorial',
+                tag: 'PORTRAIT · LOOKBOOK',
+                desc: 'Warm tones and clean manicure styling designed for photography and special occasions.',
+                image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80',
+                service: 'Nail Art Add-ons'
+            },
+            {
+                title: 'Fresh Care & Clean Prep',
+                tag: 'SOAK-OFF & CARE',
+                desc: 'Gentle removal, nail plate shaping, and strengthening serum treatment.',
+                image: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80',
+                service: 'Soak Off & Care'
+            }
+        ];
+
+        // --- Nail Studio Services ---
+        const SERVICES = [
+            { name: 'Gel Manicure', category: 'Manicure', price: 350, duration: 60, desc: 'Dry cuticle prep, shaping, high-gloss gel polish & botanical oil.' },
+            { name: 'Builder Gel / BIAB', category: 'Strength', price: 420, duration: 75, desc: 'Structured builder gel overlay for natural nail growth and strength.' },
+            { name: 'Acrylic Full Set', category: 'Extensions', price: 550, duration: 105, desc: 'Custom sculpted acrylic full set in almond, coffin, or squoval.' },
+            { name: 'Soft Gel Extensions', category: 'Extensions', price: 580, duration: 95, desc: 'Lightweight full-cover Gel-X extensions with seamless finish.' },
+            { name: 'Nail Art Add-ons', category: 'Artistry', price: 150, duration: 25, desc: 'Hand-painted botanicals, micro French, chrome, or abstract linework.' },
+            { name: 'Soak Off & Care', category: 'Maintenance', price: 220, duration: 40, desc: 'Gentle soak-off removal, nail shaping & strengthening serum care.' }
+        ];
+
+        // --- Routing ---
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`) || document.getElementById('page-home');
+            if (target) {
+                target.classList.add('active');
+            }
+            document.querySelectorAll('.nav-links a[data-page]').forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks) {
+                navLinks.classList.remove('show');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Render Art Gallery (Showcase Only) ---
+        function renderArtworks(filter = 'All') {
+            const grid = document.getElementById('artGrid');
+            const items = filter === 'All' ? ARTWORKS : ARTWORKS.filter(a => a.category === filter);
+            grid.innerHTML = items.map(art => `
+                <article class="art-card">
+                    <div class="art-visual">
+                        <img src="${art.image}" alt="${art.title}" loading="lazy">
+                        <span class="badge badge-stone" style="position:absolute;top:14px;right:14px;font-size:10px;padding:5px 10px">Showcase Only</span>
+                    </div>
+                    <div class="art-body">
+                        <div>
+                            <span class="mono" style="font-size:11px;color:var(--sage)">${art.category.toUpperCase()} · ${art.year}</span>
+                            <h3>${art.title}</h3>
+                            <p style="font-size:13px;color:var(--pewter);margin:0">${art.medium}</p>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+                            <span class="mono" style="font-size:11px;color:var(--sage)">EXHIBITION</span>
+                            <button class="card-link" style="margin:0" onclick="openArtModal('${art.id}')">View Story →</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // --- Render Nail Tech Portfolio ---
+        function renderNailPortfolio() {
+            const grid = document.getElementById('nailPortfolioGrid');
+            if (!grid) return;
+            grid.innerHTML = NAIL_PORTFOLIO.map(item => `
+                <article class="art-card" style="background:rgba(252,252,247,0.06);color:var(--snow);border:1px solid rgba(252,252,247,0.12)">
+                    <div class="art-visual">
+                        <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="art-body">
+                        <div>
+                            <span class="mono" style="font-size:11px;color:var(--lime)">${item.tag}</span>
+                            <h3 style="color:var(--snow)">${item.title}</h3>
+                            <p style="font-size:14px;color:#d9e0d5;margin:6px 0 0">${item.desc}</p>
+                        </div>
+                        <button class="card-link" style="color:var(--lime)" onclick="bookService('${item.service}')">Book This Style →</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.getElementById('artFilterBar').addEventListener('click', (e) => {
+            if (!e.target.classList.contains('filter-pill')) return;
+            document.querySelectorAll('#artFilterBar .filter-pill').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderArtworks(e.target.dataset.filter);
+        });
+
+        // --- Artwork Modal (Showcase Only) ---
+        function openArtModal(id) {
+            const art = ARTWORKS.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('modalVisual').innerHTML = `<img src="${art.image}" alt="${art.title}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+            document.getElementById('modalMeta').textContent = `${art.category.toUpperCase()} · ${art.year}`;
+            document.getElementById('modalTitle').textContent = art.title;
+            document.getElementById('modalStory').textContent = art.story;
+            document.getElementById('modalNote').textContent = art.note;
+            document.getElementById('artModal').classList.add('open');
+        }
+
+        function closeArtModal() {
+            document.getElementById('artModal').classList.remove('open');
+        }
+
+        // --- Nail Services Menu & Select ---
+        function renderNailServices() {
+            const grid = document.getElementById('nailMenuGrid');
+            const select = document.getElementById('serviceSelect');
+            grid.innerHTML = SERVICES.map(s => `
+                <div>
+                    <div>
+                        <span class="mono" style="font-size:10px;color:var(--sage)">${s.category.toUpperCase()} · ${s.duration}M</span>
+                        <strong style="margin-top:6px">${s.name}</strong>
+                        <span>${s.desc}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+                        <span style="color:var(--forest);font-weight:500;font-size:15px">R${s.price}</span>
+                        <button class="card-link" style="margin:0;font-size:13px" onclick="bookService('${s.name}')">Book →</button>
+                    </div>
+                </div>
+            `).join('');
+
+            select.innerHTML = SERVICES.map(s =>
+                `<option value="${s.name}" data-price="${s.price}" data-duration="${s.duration}">${s.name} — R${s.price} (${s.duration}m)</option>`
+            ).join('');
+        }
+
+        function bookService(serviceName) {
+            navigateTo('book');
+            const select = document.getElementById('serviceSelect');
+            if ([...select.options].some(o => o.value === serviceName)) {
+                select.value = serviceName;
+            }
+            updateBookingSummary();
+        }
+
+        // --- Bookings Logic (Nail Tech Only) ---
+        let selectedTime = '09:00';
+
+        document.getElementById('timeSlots').addEventListener('click', (e) => {
+            if (!e.target.classList.contains('slot-pill')) return;
+            document.querySelectorAll('#timeSlots .slot-pill').forEach(b => b.classList.remove('selected'));
+            e.target.classList.add('selected');
+            selectedTime = e.target.dataset.time;
+            updateBookingSummary();
+        });
+
+        function updateBookingSummary() {
+            const select = document.getElementById('serviceSelect');
+            const opt = select.options[select.selectedIndex];
+            if (!opt) return;
+            let total = parseInt(opt.dataset.price, 10);
+            let duration = parseInt(opt.dataset.duration, 10);
+            const addons = [];
+
+            document.querySelectorAll('.addon-check:checked').forEach(cb => {
+                total += parseInt(cb.dataset.price, 10);
+                duration += parseInt(cb.dataset.duration, 10);
+                addons.push(cb.dataset.name);
+            });
+
+            document.getElementById('summaryServiceTitle').textContent = opt.value;
+            document.getElementById('summaryDate').textContent = document.getElementById('bookingDate').value || '—';
+            document.getElementById('summaryTime').textContent = selectedTime;
+            document.getElementById('summaryDuration').textContent = `${duration}m`;
+            document.getElementById('summaryTotal').textContent = `R${total}`;
+            document.getElementById('summaryAddonsList').textContent = addons.length ? 'Add-ons: ' + addons.join(', ') : '';
+        }
+
+        function generateRef() {
+            return 'UNA-2026-' + Math.floor(1000 + Math.random() * 9000);
+        }
+
+        function submitNailBooking(e) {
+            e.preventDefault();
+            const service = document.getElementById('serviceSelect').value;
+            const date = document.getElementById('bookingDate').value;
+            const name = document.getElementById('clientName').value.trim();
+            const total = document.getElementById('summaryTotal').textContent;
+            const ref = generateRef();
+
+            const booking = { ref, type: 'Nail Appointment', service, date, time: selectedTime, total, name };
+            saveBooking(booking);
+
+            const box = document.getElementById('bookingConfirmation');
+            box.style.display = 'block';
+            box.innerHTML = `
+                <div class="mono" style="font-size:11px">BOOKING CONFIRMED · REF: ${ref}</div>
+                <h3 style="font-size:26px;margin:8px 0 6px">Thank you, ${name}.</h3>
+                <p style="font-size:14px;margin:0">Your nail appointment request for <strong>${service}</strong> on <strong>${date} at ${selectedTime}</strong> (${total}) has been saved. We will confirm your R150 deposit details shortly via WhatsApp/email.</p>
+            `;
+            e.target.reset();
+            setDefaultDate();
+            updateBookingSummary();
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function saveBooking(booking) {
+            try {
+                const list = JSON.parse(localStorage.getItem('unaarts_bookings') || '[]');
+                list.unshift(booking);
+                localStorage.setItem('unaarts_bookings', JSON.stringify(list));
+                renderSavedBookings();
+            } catch (err) {
+                console.warn('Could not save booking:', err);
+            }
+        }
+
+        function cancelBooking(ref) {
+            try {
+                const list = JSON.parse(localStorage.getItem('unaarts_bookings') || '[]').filter(b => b.ref !== ref);
+                localStorage.setItem('unaarts_bookings', JSON.stringify(list));
+                renderSavedBookings();
+            } catch (err) {
+                console.warn('Could not cancel booking:', err);
+            }
+        }
+
+        function renderSavedBookings() {
+            const section = document.getElementById('myBookingsSection');
+            const container = document.getElementById('myBookingsList');
+            let list = [];
+            try {
+                list = JSON.parse(localStorage.getItem('unaarts_bookings') || '[]');
+            } catch (err) { }
+
+            if (!list.length) {
+                section.style.display = 'none';
+                return;
+            }
+            section.style.display = 'block';
+            container.innerHTML = list.map(b => `
+                <div style="background:var(--stone);padding:20px;border-radius:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+                    <div>
+                        <span class="mono" style="font-size:11px;color:var(--sage)">${b.ref} · ${b.type.toUpperCase()}</span>
+                        <div style="font-size:17px;font-weight:500;margin:4px 0">${b.service}</div>
+                        <div style="font-size:13px;color:#53604e">${b.date} · ${b.time} · ${b.total}</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="cancelBooking('${b.ref}')" style="padding:6px 12px;font-size:12px">Cancel</button>
+                </div>
+            `).join('');
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('ctName').value.trim();
+            const fb = document.getElementById('contactFeedback');
+            fb.style.display = 'block';
+            fb.textContent = `Thank you, ${name}. Your message has been sent to Unaarts Studio.`;
+            e.target.reset();
+        }
+
+        function setDefaultDate() {
+            const d = new Date();
+            d.setDate(d.getDate() + 2);
+            const iso = d.toISOString().split('T')[0];
+            const input = document.getElementById('bookingDate');
+            input.min = new Date().toISOString().split('T')[0];
+            input.value = iso;
+        }
+
+        // --- Init ---
+        renderArtworks();
+        renderNailPortfolio();
+        renderNailServices();
+        setDefaultDate();
+        updateBookingSummary();
+        renderSavedBookings();
+    </script>
+</body>
+
+</html>
